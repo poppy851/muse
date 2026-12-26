@@ -2,4 +2,4 @@ import os
 
 os.makedirs("/output", exist_ok=True)
 with open("/output/entry.txt", "w", encoding="utf-8") as f:
-    f.write("Ctrl+Z, Rudolph's understudy: Santa calls him only when Christmas needs undoing.")
+    f.write("Santa's backup reindeer is called Standby. His nose blinks amber.")
