@@ -1,0 +1,40 @@
+Seller (API) account : GDC2UBAEZ237MZYCYPCWURVX44ZNCPRK6TR3HYDFW4WEUBA5UHF4PJ2N
+  https://stellar.expert/explorer/testnet/account/GDC2UBAEZ237MZYCYPCWURVX44ZNCPRK6TR3HYDFW4WEUBA5UHF4PJ2N
+Agent (buyer) account: GDGUKAR72HB72HZ7VHQRUODYVQSAQXLUVAVVK6B5J5JORFLK4HXAIZ6T
+  https://stellar.expert/explorer/testnet/account/GDGUKAR72HB72HZ7VHQRUODYVQSAQXLUVAVVK6B5J5JORFLK4HXAIZ6T
+Funding via friendbot if needed (free testnet XLM)...
+Balances: seller=10000.0000000 XLM, agent=10000.0000000 XLM
+Gateway listening on http://127.0.0.1:35237 (price: 0.5 XLM/call, stellar-testnet)
+{
+  "step": "initial_request",
+  "status": 402,
+  "body": {
+    "error": "payment_required",
+    "price_xlm": "0.5",
+    "pay_to": "GDC2UBAEZ237MZYCYPCWURVX44ZNCPRK6TR3HYDFW4WEUBA5UHF4PJ2N",
+    "memo": "orbit-0901be611f85",
+    "network": "stellar-testnet",
+    "how": "Pay price_xlm to pay_to with memo, then retry with header X-Payment-Tx: <tx_hash>"
+  }
+}
+{
+  "step": "paid_on_stellar_testnet",
+  "tx_hash": "4bcea172bd8eb781e700ece3f5188414a04280ff5e120f24b6d148fe9126a11a",
+  "memo": "orbit-0901be611f85",
+  "amount_xlm": "0.5",
+  "pay_to": "GDC2UBAEZ237MZYCYPCWURVX44ZNCPRK6TR3HYDFW4WEUBA5UHF4PJ2N"
+}
+{
+  "step": "retry_with_payment_proof",
+  "status": 200,
+  "body": {
+    "insight": "Agent micropayments settle in ~5s on Stellar for a fraction of a cent in fees; the tx hash is the receipt.",
+    "paid_with_tx": "4bcea172bd8eb781e700ece3f5188414a04280ff5e120f24b6d148fe9126a11a",
+    "price_xlm": "0.5"
+  }
+}
+Payment tx: 4bcea172bd8eb781e700ece3f5188414a04280ff5e120f24b6d148fe9126a11a
+  https://stellar.expert/explorer/testnet/tx/4bcea172bd8eb781e700ece3f5188414a04280ff5e120f24b6d148fe9126a11a
+Replay attempt correctly rejected: HTTP 402 {'error': 'payment_invalid', 'reason': 'transaction already redeemed (replay rejected)'}
+Balances after: seller=10000.5000000 XLM, agent=9999.4999900 XLM
+DEMO OK: agent paid per call on Stellar testnet, gateway verified on Horizon, replay rejected.

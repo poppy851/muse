@@ -1,0 +1,5 @@
+.venv/
+.wallets/
+.redeemed.json
+__pycache__/
+*.pyc
